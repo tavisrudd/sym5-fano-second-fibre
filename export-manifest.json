@@ -1,6 +1,6 @@
 {
-  "content_sha256": "eb808739d76234c748b6cb6c86719d01f07dd0d57a106a0cb286cef2719ce70a",
-  "excluded_path_count": 1,
+  "content_sha256": "cb3d6b43732e7e3259a47189fbd982d70efc1825feb193722d1767a09d6a3626",
+  "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
   "files": [
@@ -45,17 +45,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "5874c6bebdcaf8c5b351e981524398b34f121d2fa83287b730a5c5db6ae5d34b",
+      "sha256": "b70b17aa8a1f84422a63509ce68fb58ea9b01de9f8e215249d83175344525e19",
       "source_blob": null
     },
     {
-      "bytes": 3701,
+      "bytes": 3625,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "63f6a2c25c0e10f1e2b2f161e5da6189f66f69675da29876f2799f2eda372d24",
-      "source_blob": "3cb83f17c1896945d4daa385082992d97c89ddce"
+      "sha256": "bfc416934c704507f22c2fedd130547a129b7a88778781732605f48ca2d5fa81",
+      "source_blob": "3ac616ec950731130b58b402a5329e0b1a1df8f4"
     },
     {
       "bytes": 567,
@@ -76,31 +76,31 @@
       "source_blob": "53dfa5384ee0b6b0fc738b719c626d7a9c4e857f"
     },
     {
-      "bytes": 456,
+      "bytes": 6884,
       "mode": "100644",
       "path": "refs.bib",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "93773496421ef45434806bd29fb615c307ec6183b7f849571d7b7ad1991661fd",
-      "source_blob": "95215796caeae6ccc06e85b5697b9fdfc11529d9"
+      "sha256": "945e72354c2ef8fdb526861199f0c13bfa280197419fe610fa3517448103aa39",
+      "source_blob": "d5663262981b39f815ed332f1711e6d9bc646694"
     },
     {
-      "bytes": 86941,
+      "bytes": 101460,
       "mode": "100644",
       "path": "sym5_fano_second_fibre.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "319505aaaa24b376b09212e055723e27ecb3b753f322244d2be7b334c5967c1a",
-      "source_blob": "2cd1e0dca532ea783081e8e33511f6415ea1d63d"
+      "sha256": "463310dab4f5053504a883428642c9d3a5dff8608421dce6280550eaec1aa4e0",
+      "source_blob": "287bc33814efa3ac38314776e593b4e49f68aa73"
     },
     {
-      "bytes": 15843,
+      "bytes": 19155,
       "mode": "100644",
       "path": "sym5_fano_second_fibre.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "2ee9d98558b7d8b18863b6fa979b88a2a39088d20e6d6cef7716238f98fa55c5",
-      "source_blob": "66ef6970e8688eb04eda596a3b08631de712a53f"
+      "sha256": "3e5ea519fccce36d056dea607cee151049efc30d736635dba12a60f002d2745f",
+      "source_blob": "2e1c88a3d28483aa12bd56d12a2708c377a03e80"
     },
     {
       "bytes": 6814,
@@ -229,13 +229,13 @@
       "source_blob": "798dad1db119aa9dd109e444954e1d7ecbbb5a4b"
     },
     {
-      "bytes": 4928,
+      "bytes": 5132,
       "mode": "100644",
       "path": "verification/check-claims.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "71f0853e66cae6e756ebd6e8d9c7c23618404e264a477b44371dee4e3b32d1db",
-      "source_blob": "834abe7424692bf91b45c9e25653503063330488"
+      "sha256": "63f2a446127d32d5f70d470f7c4c5512c3f611b937e96b22a7f5555dc477797c",
+      "source_blob": "9c19df35ce484ea12a406defc0394d66e7bfb99e"
     },
     {
       "bytes": 2068,
