@@ -14,6 +14,14 @@
       "source_blob": "ff3179123626c63aabcbc6a19dca6e455d1f42e2"
     },
     {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
       "bytes": 713,
       "mode": "100644",
       "path": ".zenodo.json",
