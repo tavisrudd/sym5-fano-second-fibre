@@ -27,8 +27,8 @@ The proof is computer-assisted. A Fano cycle gives a nonzero
 once a single quadratic twist is separated from zero. We use
 finite graph measurements and enclosures of truncated \(L\)-series sums.
 We compute the finite height matrix of two Fano cycles by
-specializing the family frames. With the stated real height
-enclosures, the leading coefficient divided by the primitive
+specializing the family frames and certify the real entries by
+integrating the two normal functions. The leading coefficient divided by the primitive
 period and the absolute height determinant of these cycles
 agrees with \(405/29^3\) to relative error below \(9\times10^{-10}\).
 The exact quotient and the Selmer upper bound remain open.
@@ -74,7 +74,7 @@ truncated sums \(D_M,L_M\) of Appendix~\ref{app:budget} at
  \operatorname{ord}_{s=3}L(s)=2,\qquad
  19.92975911145<L''(3)<19.92975914633 .
 \]
-With the real height enclosures \(\mathrm{(H1)}\) below,
+For the two projected traces defined above,
 \(\lvert q/q_*-1\rvert<9\times10^{-10}\).
 \end{theorem}
 
@@ -102,19 +102,16 @@ that can be checked without the graph or the transfer. This separates
 the numerical evidence for the quotient from the proof that its
 numerator measures the leading term.
 
+The fraction \(289/17400\) in the next theorem has the smallest
+denominator among the candidates in the coarse search of
+Section~\ref{sec:criterion}.
+
 \begin{theorem}[Direct comparison]\label{thm:comparison}
 \coverage{absent}\imports{heights,family,NewtonThorne}\evidence{comparison}
-Assume the following inputs.
-\begin{enumerate}
-\item[(H1)] The real height enclosures of Table~\ref{tab:heights}
-  in the frames of Proposition~\ref{prop:finite}.
-\item[(H2)] The enclosures of the truncated smoothed sums through
-  \(M=14600000000\) and of their coefficient tail, listed in
-  Appendix~\ref{app:budget}.
-\item[(H3)] The analytic properties and local data established in
-  Section~\ref{sec:local} and used in Section~\ref{sec:analytic}.
-\end{enumerate}
-Then
+Use the enclosures of the truncated smoothed sums through
+\(M=14600000000\) and of their coefficient tail in
+Appendix~\ref{app:budget}, with the analytic properties and local
+data established in Section~\ref{sec:local}. Then
 \[
 \begin{aligned}
 19.9297367084782699 &\le L''(3)\le 19.9297815493063055,\\
@@ -141,6 +138,8 @@ contributions independently of the proposed quotient. The mixed
 term at eleven comes from an exceptional component of the parameter
 surface. The reciprocal term at \(29\) comes from the pole of the
 direct parameter under the involution exchanging the two cusps.
+Proposition~\ref{prop:real} uses the same frames to determine the
+real entries and the determinant without using the \(L\)-value.
 
 \begin{table}[ht]
 \centering\small
@@ -151,7 +150,7 @@ Input & Status & Where\tabularnewline
 Cycles \(A,B\); residual independence at seven & Proved; imported & \cite[Prop.~8.1, Lemma~3.3]{family}\tabularnewline
 Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 4.15]{heights}\tabularnewline
 Finite coefficients~\eqref{eq:finite} & Proved by specialization with finite certificates from~\cite{heightpin} & Prop.~\ref{prop:finite}\tabularnewline
-Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
+Real entries of Table~\ref{tab:heights} & Proved by validated integration & Prop.~\ref{prop:real}, App.~\ref{app:budget}\tabularnewline
 \(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
 Graph at \(257\) & Counts and logarithms, computed & Sec.~\ref{sec:graph}\tabularnewline
 Transfer at \(89\) & Proved using~\cite{Rudd,continuation} & Sec.~\ref{sec:transfer}\tabularnewline
@@ -327,38 +326,81 @@ Summing the local terms gives~\eqref{eq:finite}.
 \subsection{The real contributions and the period}
 
 A change of rational frame shifts the finite and real contributions
-by opposite amounts. For the diagonals we transport the normal
-function from the same chordal anchor to \(u=3/2\) and to its
-Fricke image \(27/u=18\). In the direct coordinate these endpoints
-are \(z(3/2)=261\) and \(z(18)=81/29=w\). The reciprocal value
-is the second result divided by \(3^5\). The mixed
-constant is fixed at the complex-multiplication anchor of~\cite{heights}.
-Table~\ref{tab:heights} gives the real enclosures to eighteen decimal
-places and the global pairings to twelve.
+by opposite amounts. To compute the real terms in the frames of
+Proposition~\ref{prop:finite}, we need two absolute normalizations.
+The chordal value fixes both diagonals. A different fibre, with
+complex multiplication, fixes the mixed term.
+
+\begin{proposition}[Real heights and determinant, computer-assisted]\label{prop:real}
+\coverage{absent}\imports{heightpin,heights,family}\evidence{comparison}
+For \(i,j\in\{A,B\}\), write \(a_{ij}\) for the real contribution
+in the corresponding frame of Proposition~\ref{prop:finite} and
+\(H_{ij}\) for the global pairing. Both lie in the respective
+intervals of Table~\ref{tab:heights}. The pairing on the span of
+\(A,B\) is negative definite and its absolute determinant satisfies
+\begin{equation}\label{eq:det}
+231288910.339036595154\le R\le231288910.339036595155 .
+\end{equation}
+\end{proposition}
 
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}crr@{}}
 \toprule
-Pair & Real contribution \(a\), with \(a\le r\le a+10^{-18}\) & Global height \(b\), with \(b\le H\le b+10^{-12}\)\\
+Pair & Real lower bound \(a\) for \(a_{ij}\) & Global lower bound \(b\) for \(H_{ij}\)\\
 \midrule
 \(AA\)&\(-343845.424337203088210520\)&\(-292588.569397103763\)\\
 \(AB\)&\(-159.444572350752842995\)&\(185.852346932212\)\\
 \(BB\)&\(-75.079425102937412418\)&\(-790.610008827593\)\\
 \bottomrule
 \end{tabular}
-\caption{Lower endpoints of the real and global pairings of the full
-traces in the common frames. The finite terms~\eqref{eq:finite} and the
-real enclosures reproduce~\eqref{eq:det}.}\label{tab:heights}
+\caption{The projected surface sums at \(u=3/2\).
+In each row \(a\le a_{ij}\le a+10^{-18}\) and
+\(b\le H_{ij}\le b+10^{-12}\).}\label{tab:heights}
 \end{table}
 
-Adding the finite terms to the real entries and enclosing
-\(H_{AA}H_{BB}-H_{AB}^2\) gives a positive determinant. Since
-\(H_{AA}<0\), the pairing is negative definite on this span. The
-absolute determinant satisfies
-\begin{equation}\label{eq:det}
-231288910.339036595154\le R\le231288910.339036595155 .
-\end{equation}
+\begin{proof}
+At the real place we must evaluate
+\(-\int\log|F|\,d\mu_\infty/7680\), with probability Haar measure
+on the complex torus. We use the identification of these means
+with potentials of the two normal functions in~\cite[\S5]{heightpin}.
+We specify the lifts, paths and constants because the differential
+equations alone determine neither the sign of the mixed entry
+nor the absolute heights.
+
+Use the alternating pairing
+\[
+ Q(v,w)=\sum_{k=0}^5(-1)^k\binom5k v_k w_{5-k}.
+\]
+For a primitive \(v\), let \(\sigma(v)\) be the unique real vector
+with \(v-\sigma(v)\in F^0\). We use the splitting into \(F^0\)
+and its complex conjugate in the weight \(-1\) realization.
+In the formulas below all differences of primitives and integrals
+use the same period basis at their common starting point.
+
+\input{sections/real-diagonal}
+\input{sections/real-mixed}
+
+\paragraph{Assembly.}
+The certified integrations in Appendix~\ref{app:budget} give the
+first numerical column of Table~\ref{tab:heights}. For each entry the
+two paths give the same exterior endpoints at the precision shown.
+We add~\eqref{eq:finite} using rational bounds for the logarithms.
+After extracting powers of two, for \(1\le x\le2\) put
+\(y=(x-1)/(x+1)\). Then
+\[
+ 0\le\log x-2\sum_{j=0}^{59}\frac{y^{2j+1}}{2j+1}
+ \le \frac{2y^{121}}{121(1-y^2)}.
+\]
+Indeed, the first omitted denominator bounds all subsequent terms
+after the geometric factor is removed. This gives the second
+numerical column. Before rounding these entries to twelve places,
+we bound \(H_{AA}H_{BB}-H_{AB}^2\) by interval multiplication and
+subtraction, obtaining~\eqref{eq:det}. The calculation is reproduced
+by \path{verification/heights/assemble.py}. Since the signed
+determinant is positive and \(H_{AA}<0\), the pairing is negative
+definite.
+\end{proof}
 
 \paragraph{Period convention.}
 The cubic has three real roots \(e_1>e_2>e_3\). Let \(U,V\) be the
@@ -453,26 +495,15 @@ of \(gL\) and \(g(3)\ne0\) force \(L'(3)=0\), while the lower
 bound for \(L''(3)\) is positive.
 \end{proof}
 
+\paragraph{The common error bounds.}
 Almost all of the width comes from the tail of the central-value sum,
-multiplied by the coefficient of \(L(3)\) in~\eqref{eq:moment}. A
-separate enclosure of \(L(3)\) therefore sharpens the comparison. Write
+multiplied by the coefficient of \(L(3)\) in~\eqref{eq:moment}.
+Vanishing removes this source of uncertainty. A separate scalar enclosure
+also reduces it without assuming vanishing. Write
 \(D_M,L_M\) for the truncated sums for \(L''(3)\) and \(L(3)\) at
 \(M=14600000000\), \(R_2\) for the tail of \(S_2\) beyond \(M\), and
 \(C\) for the coefficient of \(L(3)\) in~\eqref{eq:moment}.
 
-\begin{corollary}[Scalar-assisted comparison]\label{cor:refined}
-Assume, in addition to the hypotheses of Theorem~\ref{thm:comparison},
-the full interval for \(L(3)\) in \path{verification/analytic/central-value.cert}
-from the scalar evaluation at cutoff \(2\times10^{10}\).
-Its endpoints rounded outwards give
-\([-4.251302318,4.251292561]\times10^{-10}\). Then
-\[
- L''(3)\in[19.929759011560355,19.929759246224224],\qquad
- |q/q_*-1|<5.9\times10^{-9}.
-\]
-\end{corollary}
-
-\begin{proof}
 The identity~\eqref{eq:moment} holds term by term for the finite sums,
 so
 \[
@@ -482,28 +513,11 @@ The gamma recurrence gives
 \((\log g)'(3)=\tfrac12\log N-3\log(2\pi)-3\gamma_E+5/2\) and
 \((\log g)''(3)=\pi^2/2-9/4\), where \(\gamma_E\) is Euler's constant.
 Rational bounds for \(\log N\), \(\log2\pi\), \(\pi\) and
-\(\gamma_E\) give \(234.55<C<234.62\), so \(0<C<235\). Write \([a,b]\) and \([c,d]\) for the unrounded intervals for
-\(L(3)\) and \(L_M\) in \path{central-value.cert} and
-\path{direct.cert}, respectively. Subtraction gives
-\[
- \lvert L(3)-L_M\rvert\le\delta=\max\{|a-d|,|b-c|\}
- \le 4.5960245488\times10^{-10}.
-\] The divisor bound
+\(\gamma_E\) give \(234.55<C<234.62\), so \(0<C<235\).
+The divisor bound
 of the preceding proof at \(\sigma=16\), with
 \(\gamma(19)/\gamma(3)=16!17!18!/(2^{49}\pi^{48})\), gives
-\(|4R_2/\gamma(3)|<9.453\times10^{-10}\). No independence of the sums is needed. The calculation in
-\path{verification/analytic/refine.py} expands both ends of the
-interval for \(D_M\) by \(235\delta\) plus the rational tail bound,
-rounding outwards only at the end. Division by~\eqref{eq:factor}
-gives the relative error.
-\end{proof}
-
-The scalar evaluation uses the same local data and computes the same
-Dirichlet coefficients with the same routines as the direct one, with
-a larger cutoff, a finer kernel table and its own tail bound. It is
-therefore an independent truncation and kernel evaluation of the same
-series, not an independent determination of its inputs. Its enclosure
-contains zero, so it does not decide central vanishing.
+\(|4R_2/\gamma(3)|<9.453\times10^{-10}\).
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
 By Section~\ref{sec:graph} the rational Selmer group is nonzero.
@@ -519,10 +533,44 @@ The bounds \(0<C<235\), \(|L_M|<3.45\times10^{-11}\) and
 below \(9.053\times10^{-9}\) about the truncated \(D_M\).
 The resulting interval is strictly positive, giving the exact
 order. Dividing its endpoints by the opposite endpoints
-of~\eqref{eq:factor} gives the stated relative error under
-\(\mathrm{(H1)}\). The rational operations are reproduced in
+of~\eqref{eq:factor}, using Proposition~\ref{prop:real} for \(R\),
+gives the stated relative error. The rational operations are reproduced in
 \path{verification/companion/check.py}.
 \end{proof}
+
+\begin{corollary}[Scalar-assisted comparison]\label{cor:refined}
+Assume, in addition to the hypotheses of Theorem~\ref{thm:comparison},
+the full interval for \(L(3)\) in \path{verification/analytic/central-value.cert}
+from the scalar evaluation at cutoff \(2\times10^{10}\).
+Its endpoints rounded outwards give
+\([-4.251302318,4.251292561]\times10^{-10}\). Then
+\[
+ L''(3)\in[19.929759011560355,19.929759246224224],\qquad
+ |q/q_*-1|<5.9\times10^{-9}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write \([a,b]\) and \([c,d]\) for the unrounded intervals for
+\(L(3)\) and \(L_M\) in \path{central-value.cert} and
+\path{direct.cert}, respectively. Subtraction gives
+\[
+ \lvert L(3)-L_M\rvert\le\delta=\max\{|a-d|,|b-c|\}
+ \le 4.5960245488\times10^{-10}.
+\]
+No independence of the sums is needed. The calculation in
+\path{verification/analytic/refine.py} expands both ends of the
+interval for \(D_M\) by \(235\delta\) plus the rational tail bound,
+rounding outwards only at the end. Division by~\eqref{eq:factor}
+gives the relative error.
+\end{proof}
+
+The scalar evaluation uses the same local data and computes the same
+Dirichlet coefficients with the same routines as the direct one, with
+a larger cutoff, a finer kernel table and its own tail bound. It is
+therefore an independent truncation and kernel evaluation of the same
+series, not an independent determination of its inputs. Its enclosure
+contains zero, so it does not decide central vanishing.
 
 \section{The arithmetic criterion and the bounded search}\label{sec:criterion}
 
@@ -786,19 +834,66 @@ the finite quotient at \(17\) or \(29\).
 \appendix
 \section{Numerical methods and error budget}\label{app:budget}
 
-\paragraph{Real heights.}
-Each real entry is the value of a normal function obtained by
-transporting a solution of its differential system along a contour.
-The integration uses power series in complex ball arithmetic. Every step
-satisfies a denominator bound and a Cauchy bound on the series tail, and
-the incoming radii are propagated through the periods, the fifth powers,
-the primitives, the Hodge solves and the Chen integrals. Two contours to
-each endpoint give overlapping enclosures. They share the differential
-system and the implementation, so their agreement checks path
-independence; the enclosure itself rests on the validated integration.
-The supplement retains the endpoints of Table~\ref{tab:heights} and the
-finite coefficients~\eqref{eq:finite}, and assembles~\eqref{eq:det} in
-directed rational arithmetic with rational enclosures of the logarithms.
+\paragraph{Enclosing the real heights.}
+We give the bounds used for Proposition~\ref{prop:real}.
+The programs in \path{verification/green} and the driver in
+\path{verification/family-heights/real/transport.py} are those
+of~\cite{heightpin}. They use outward-rounded complex balls.
+For one step write the argument as \(t_0+h\xi\), so the evaluation
+is at \(\xi=1\). The regular diagonal systems use radius \(r=4\)
+and Taylor order \(m=220\) at 205 decimal digits. The mixed
+calculation uses \(r=2\), \(m=360\) and 185 digits.
+
+On \(|\xi|\le r\) we bound a shifted diagonal denominator below
+by the modulus of its constant coefficient minus the sum of the
+other coefficient moduli weighted by \(r^j\). In the mixed
+\(u\)-chart we use the absolute leading coefficient times the
+product of the gaps
+\[
+ |t_0-\alpha|-r|h|,\qquad
+ \alpha\in\{\pm\sqrt5,\ \pm\sqrt{27},\ \pm27/\sqrt5\}.
+\]
+We also check the gap from zero for the reciprocal source.
+The initial period transport in \(X=u^2\) uses the corresponding
+test at \(5,27,729/5\) with radius two. The required lower bounds
+are positive at every step. For the regular charts, the polar
+parts have already been removed by the recurrences of~\cite[\S5]{heightpin}.
+
+Let \(B\) bound the maximum absolute row sum of the connection
+in the step variable. The integral equation along each radial
+segment bounds the period entries by their initial maximum times
+\(\exp(rB)\), say \(P\). The fifth-power columns are bounded by
+\(P^5\), since the normalized mixed monomials are binomial averages.
+Multiplying by bounds for the rational source gives a bound \(D\)
+for the primitive derivative. The primitive is then bounded by
+its initial maximum plus \(rD\). The absolute cup coefficients sum
+to \(32\). For the polarized integrand we take half the sum of the
+two product bounds. For a regularized diagonal we also bound the
+explicit subtraction term.
+
+For a function bounded by \(M_0\) on the disc the omitted terms
+from degree \(m\) at one have sum in modulus at most
+\(M_0r^{-m}/(1-1/r)\le2M_0r^{-m}\). A primitive truncated through
+degree \(m-1\) omits the integral of the derivative coefficient
+of degree \(m-1\), so we allow \(2Dr^{1-m}\) for its tail.
+The final integrand is integrated through its last retained
+coefficient. When we recenter the state, an incoming period error
+\(\epsilon\) propagates along the step to at most
+\(\delta=\epsilon\exp B\). Telescoping the five factors gives
+\(5(P+\delta)^4\delta\) for the monomial error. For a product
+\(VW\) with propagated errors \(e,f\) we include
+\(e|W|+(|V|+e)f\). We add the new ball radii at each recentering.
+The Hodge solves, logarithms and endpoint subtractions use balls
+throughout.
+
+The type-II and chordal paths take \(138\) and \(122\) steps.
+In order of increasing detour height the two paths take \(278,310\)
+steps for \(AA\) and \(103,135\) for \(BB\). The mixed calculation
+takes \(45\) steps to the complex multiplication point, \(53\) on
+the rectangle and \(60\) on the triangle. We check overlap before
+intersecting and rounding outwards. The two paths share their
+initial data and implementation. Their agreement checks the
+continuation, while the bounds above certify each enclosure.
 
 \paragraph{The \(L\)-series sums.}
 The kernels \(K_j\) are tabulated on logarithmic cells covering the
@@ -857,12 +952,15 @@ Half-width & \(2.24205\times10^{-5}\) & \(1.1734\times10^{-7}\)\\
 \end{table}
 
 \paragraph{What can be regenerated from public material.}
-The rational steps (the period, the determinant from the endpoints of
-Table~\ref{tab:heights}, the quotient, the refinement, the search and the
-calibration) are recomputed by the supplement. The Green integrals can be
-regenerated: the transport driver and its inputs are public in the
-repository of~\cite{heights} at a pinned commit named in the supplement,
-and run with python-flint 0.9.0. The finite coefficients~\eqref{eq:finite}
+The rational steps (the period, the determinant from the real endpoints
+of Table~\ref{tab:heights} and the finite logarithms, the quotient, the refinement, the search and the
+calibration) are recomputed by the supplement. In the separate
+checkout of~\cite{heightpin}, run
+\texttt{bash} \path{verification/family-heights/replay.sh}
+with \texttt{--transport} followed successively by
+\texttt{diagonal}, \texttt{mixed} and \texttt{assemble}, using
+python-flint 0.9.0. These runs regenerate the certificates of
+Proposition~\ref{prop:real} and compare them byte for byte. The finite coefficients~\eqref{eq:finite}
 follow from Proposition~\ref{prop:finite}. The command
 \texttt{bash} \path{verification/family-heights/replay.sh} \texttt{--check}
 in~\cite{heightpin} checks the finite certificates. Our portable

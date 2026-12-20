@@ -33,7 +33,7 @@ def main():
     claims = load("claim-map.json")
     entries = re.findall(r"\\begin{theorem}(.*?)\\end{theorem}", tex, re.S)
     entries += [body for body in re.findall(r"\\begin{proposition}(.*?)\\end{proposition}", tex, re.S)
-                if r"\label{prop:finite}" in body]
+                if r"\label{prop:finite}" in body or r"\label{prop:real}" in body]
     statements = {}
     for statement in entries:
         label, = re.findall(r"\\label{((?:thm|prop):[^}]+)}", statement)
@@ -47,9 +47,24 @@ def main():
             identifiers, = re.findall(r"\\" + key + r"{([^}]+)}", statement)
             expected = [claim[key]] if key == "coverage" else claim[key]
             require(identifiers.split(",") == expected, key)
-    require(set(claims) == set(statements) == {"thm:comparison", "thm:order", "prop:finite"}, "claim-map labels")
+    require(set(claims) == set(statements) == {"thm:comparison", "thm:order", "prop:finite", "prop:real"}, "claim-map labels")
     theorem = statements["thm:comparison"]
     order = statements["thm:order"]
+    regulator = load("heights/regulator.json")
+    scale = 10**regulator["places"]
+    for endpoint in regulator["R"]:
+        value = format(Decimal(endpoint) / scale, "f")
+        require(value in statements["prop:real"] and value in readme, "regulator endpoint")
+    for key in ("AA", "AB", "BB"):
+        data = load("heights/mixed.json" if key == "AB" else "heights/diagonal.json")
+        real = data["intervals"][key]
+        glob = regulator["H_" + key]
+        require(data["places"] == 18 and regulator["places"] == 12 and
+                real[1] == real[0]+1 and glob[1] == glob[0]+1, "height widths")
+        row, = [line for line in tex.splitlines() if line.startswith(r"\("+key+r"\)&")]
+        require(row.split("&")[1:] == [r"\("+format(Decimal(real[0])/10**18, ".18f")+r"\)",
+                                      r"\("+format(Decimal(glob[0])/scale, ".12f")+r"\)\\"],
+                "height table endpoints: " + key)
     extra = load("companion/bounds.json")["given_central_zero"]
     for endpoint in extra["ordinary_second_derivative"]:
         require(endpoint in order and endpoint in readme, "order endpoint")
@@ -82,13 +97,13 @@ def main():
     abstract = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
     for surface in (flat(abstract), flat(readme)):
         for words in ("We prove that the symmetric fifth power", "zero of order two", "405/29",
-                      r"9\times10^{-10}", "computer-assisted", "truncated", "compute the finite height matrix", "stated real height",
+                      r"9\times10^{-10}", "computer-assisted", "truncated", "compute the finite height matrix", "certify the real entries",
                       "Selmer upper bound remain open"):
             require(words in surface, "abstract/README agreement: " + words)
     tex = tex.replace(r"\input{sections/order}", (ROOT / "sections/order.tex").read_text())
-    for part in ("finite-support", "finite-11", "finite-29"):
+    for part in ("finite-support", "finite-11", "finite-29", "real-diagonal", "real-mixed"):
         marker = r"\input{sections/" + part + "}"
-        require(tex.count(marker) == 1, "finite proof input: " + part)
+        require(tex.count(marker) == 1, "height proof input: " + part)
         tex = tex.replace(marker, (ROOT / "sections" / (part + ".tex")).read_text())
     criterion = flat(tex.split(r"\section{The arithmetic criterion and the bounded search}", 1)[1]
                      .split(r"\section*{AI assistance disclosure}", 1)[0])
@@ -107,7 +122,7 @@ def main():
     disclosure = tex.split(r"\section*{AI assistance disclosure}", 1)[1].split(r"\bibliographystyle", 1)[0]
     readme_disclosure = readme.split("## AI assistance", 1)[1].split("## Citation", 1)[0]
     require(flat(disclosure) == flat(readme_disclosure), "AI disclosures differ")
-    print("Order, finite heights and comparison statements, evidence, imports, endpoint bounds and disclosures verified.")
+    print("Order, finite and real heights and comparison statements, evidence, imports, endpoint bounds and disclosures verified.")
 
 
 if __name__ == "__main__":

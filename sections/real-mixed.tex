@@ -1,0 +1,95 @@
+\paragraph{The mixed potential.}
+The primitive frame \(F_0\) fixes the additive constant at
+\(u_*=i\sqrt{27}\). There complex conjugation acts on the coefficients
+by the deck involution, so \(F_0\) goes to its inverse and the Haar mean
+of \(\log|F_0|\) vanishes. By \cite[Lemma~5.18 and Prop.~5.19]{heightpin}
+the corrected mixed potential has zero real additive periods and,
+with this constant, equals the real contribution in the frame \(F_0\).
+We describe the two primitives in a common flat basis, since their
+relative sign affects the mixed entry.
+
+Use the direct primitive \(v_A=v\) above and write
+\(W_5=(p^{5-k}q^k)_{k=0}^5\) as a column. With \(M_0=32(X-27)\)
+the reciprocal source in the same basis is
+\cite[proof/real.org, \S1]{heightpin}
+\[
+ \frac{d v_B}{du}=-\frac{u^4P_*(729/X)}{3^7 S^5(2\pi i)^3 M_0}W_5 .
+\]
+The elliptic de Rham cup \(4\) becomes \(8\pi i\) on periods.
+The fifth tensor cup gains \((2\pi i)^5\) and integration over
+a surface gains \((2\pi i)^2\), giving the factor \((2\pi i)^{-3}\)
+in each cup-dual source.
+
+\paragraph{Initial values and the reciprocal sign.}
+At \(X=0\) use the period basis of
+\cite[\S5, Continuation and error bounds]{heightpin}, ordered by
+the three real roots \(e_1>e_2>e_3\) of the scaled cubic.
+The first row is \(4(K(m),iK(1-m))/\sqrt{e_1-e_3}\), with
+\(m=(e_2-e_3)/(e_1-e_3)\) and \(K\) in the parameter convention.
+Before the Tate factor, let \(J_\gamma\) be the loop integral of
+\[
+ \frac{P_*(X)W_5}{64 S^5(X-27)}\,dX
+\]
+and \(N_\gamma\) the continuation matrix of \(W_5\).
+The untwisted initial real part \(h\) must satisfy
+\((N_\gamma-I)h=\operatorname{Re}J_\gamma\).
+Indeed, the twist is purely imaginary and the twisted affine jumps
+are real. Existence follows from the Betti Leray class of the
+projected cycle and its filtered comparison
+\cite[\S5, Exact monodromy compatibility]{heightpin}.
+The gauge changes add covariant derivatives and preserve the class
+of the jumps. The same comparison identifies the geometric source
+polynomial with \(P_*\).
+
+The three counterclockwise squares about \(5,27,729/5\) have
+half-sides \(2,4,10\) and stems from zero via \(12i\) and the point
+at height \(12\) above each centre. Stacking their equations gives
+an \(18\times6\) system. The interval calculation excludes zero from
+the determinant of its normal matrix, so the normal equations
+enclose the unique solution. We may set the untwisted imaginary
+part to zero, since after twisting it changes the primitive by a
+real flat vector.
+
+Continue from zero via \(12i\) and \(x+12i\) to \(x=49\) and
+\(x=729/49\) in the \(X\)-plane. To express the second primitive
+at \(u=7\) in the first basis, take \(u'=-27/u\). The direct trace
+depends only on \((u')^2\). The dual three-isogeny followed by the
+reciprocal coordinate change pushes the scaled differential at
+\(u'\) to
+\[
+ \frac{u^2-5}{c((u')^2-5)}\,\omega_u=-\frac u3\,\omega_u .
+\]
+The degree-three isogeny acts on integral homology, so its matrix
+in the chosen bases has integer entries. Solving this period relation
+and its conjugate in the pinned \path{verification/green/reciprocal.py}
+isolates the matrix
+\(R_7=\left(\begin{smallmatrix}0&-1\\3&-3\end{smallmatrix}\right)\)
+with \(R_7(p_{u'},q_{u'})^{\mathsf T}=-(7/3)(p,q)^{\mathsf T}\).
+On fifth monomials we therefore substitute the two rows of \(R_7\)
+for the two variables, equivalently using \(R_7^{\mathsf T}\)
+in the column convention of \cite[\S5, Exact monodromy compatibility]{heightpin}.
+Divide the result by \(3^5\), since the dual composed with the
+original isogeny acts by \([3]\) on the elliptic curve. Together
+with \(du'/du=27/u^2\) and \(32((u')^2-27)=-27M_0/u^2\), this gives
+the sign and the power of three in \(dv_B\).
+
+\paragraph{Evaluation at the named fibre.}
+Set \(t=3/2\) and
+\[
+ L=\tfrac12\bigl(Q(v_A,\sigma(v_B))+Q(v_B,\sigma(v_A))\bigr),\qquad
+ J=\tfrac12\bigl(Q(v_A,dv_B)+Q(v_B,dv_A)\bigr).
+\]
+The endpoint and integral changes under real flat shifts cancel
+in the imaginary part of the difference. The mixed gauge residues
+at \(\pm\rho\) are \(\pm4860/(2\pi i\rho)\), giving
+\cite[proof/real.org, \S2]{heightpin}
+\[
+ a_{AB}=-2\pi\operatorname{Im}\left(
+ L(t)-L(u_*)+\int_7^t J-\int_7^{u_*}J\right)
+ +\frac{4860}{\rho}\log\left|\frac{t-\rho}{t+\rho}\right|.
+\]
+The logarithm vanishes at \(u_*\). Starting with the same data at
+seven, integrate straight to \(u_*\) and take two polygonal paths
+to \(t\), one via \(7+3i,t+3i\) and one via \(4+4i\). Both avoid
+\(0,\pm\sqrt5,\pm\rho,\pm27/\sqrt5\). Vanishing of the real
+additive periods permits either path.

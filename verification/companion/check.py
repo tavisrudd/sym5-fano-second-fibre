@@ -121,4 +121,4 @@ if __name__ == "__main__":
         print(encoded, end="")
     else:
         require((HERE / "bounds.json").read_bytes() == encoded.encode(), "record differs")
-        print("PASS: positive twist, derivative given a central zero, conditional quotient")
+        print("PASS: positive twist, derivative given a central zero, quotient using the period and regulator bounds")

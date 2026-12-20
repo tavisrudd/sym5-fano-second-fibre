@@ -1,0 +1,82 @@
+\paragraph{One direct height for both diagonals.}
+Write \(D(s)\), with \(s=1/u\), for the chordal-normalized continuation
+of the direct height in \cite[\S5.2]{heightpin}.
+Proposition~5.33 there identifies it at every smooth complex parameter
+with
+\[
+ D(1/u)=-\frac{1}{7680}\int\log|F_A(z(u))|\,d\mu,
+ \qquad D(0)=0,
+\]
+where \(\mu\) is probability Haar measure. The full based trace in
+that proposition is the projected surface sum of~\eqref{eq:odd-sum}.
+The value at zero comes from the residue one at \(z=5\).
+For the reciprocal frame the logarithm of the norm sums over the
+\(3^5\) sheets. Translation invariance and pushforward of probability
+Haar give \(3^5\) times the source integral, also after clearing and
+dividing out a tensor power. The Fricke involution takes \(u=3/2\) to
+\(27/u=18\), with \(z(18)=w=81/29\). Hence
+\[
+ a_{AA}=D(2/3),\qquad a_{BB}=D(1/18)/243.
+\]
+
+\paragraph{Changing from the type-II chart to the chordal chart.}
+We specify the continuation used to evaluate \(D\).
+Let \(Y\) be the elliptic period matrix on two flat cycles in
+\cite[\S5.2]{heightpin}, with first row \((p,q)\). Put
+\(X=u^2\), \(T=X-5\), \(L_0=5X-729\), \(M_0=L_0+27T\)
+and \(S=1000\). The direct primitive \(v\) in flat coordinates
+has derivative
+\[
+ dv=\frac{uP_*(X)}{S^5(2\pi i)^3M_0}
+        (p^{5-k}q^k)_{k=0}^5\,du,
+ \qquad P_*(X)=11664T^5 C(L_0/T),
+\]
+where \(C(z)=z^5+287z^4+13810z^3+278550z^2+1792125z+1366875\)
+by the projected source comparison in~\cite[Comparison~1]{heightpin}.
+
+From \(\rho=\sqrt{27}\) to \(u=7\) use \(r=(u-\rho)^{1/6}>0\),
+starting in the equianharmonic period basis at \(r=0\).
+In charts \(r,s\) the two rows of \(Y\) are multiplied respectively
+by \((r,r^{-1})\) and \((s^{-1},s)\). In either chart \(t\) the
+regular primitive is \(v+g_t\), where the gauge in \(F^0\) cancels
+the polar terms of the derivative. In the moving symmetric basis
+it has the form
+\[
+ g_t=(t^{-5}g_5+t^{-3}g_3+t^{-1}g_1)/(2\pi i)^3
+\]
+with coefficients determined by successive cancellation
+\cite[\S5.2]{heightpin}. The regular primitive can start at zero.
+Indeed the imaginary part of its constant term is invariant under
+the order-six monodromy, which has no fixed vector in weights
+\(\pm1,\pm3,\pm5\). A real flat shift removes the remaining
+constant and cancels from the height differences
+\cite[proof of Proposition~5.33]{heightpin}.
+At \(u=7\) multiply the two regular period rows by \(7/r,r/7\)
+and replace \(v+g_r\) by \((v+g_r)-g_r+g_s\) on the same flat cycles.
+
+\paragraph{The diagonal paths.}
+Write \(V=v+g_s\) and let \(U_{\rm reg}\) be the regular part at zero
+of \(Q(g_s,\nabla g_s)\), with \(\nabla\) the flat connection.
+Starting at \(s_7=1/7\) in the state just obtained, put
+\[
+ \mathcal{L}(s)=Q(V(s),\sigma(V(s)))+
+       \int_{s_7}^{s}\bigl(Q(V,dV)-U_{\rm reg}\bigr).
+\]
+The gauge residue and the frame correction give
+\[
+ D(s)=-2\pi\,\Im\bigl(\mathcal{L}(s)-\mathcal{L}(0)\bigr)
+      -14580\log|1-27s^2|+82080\log|1-5s^2|
+\]
+by \cite[\S5.2 and proof of Proposition~5.33]{heightpin}.
+Both logarithms vanish at the chordal endpoint. The same proof
+shows that the corrected potential has zero real additive periods
+around all punctures, so detours cannot change this value.
+
+For endpoint \(b\) use the polygon with successive vertices
+\(s_7,s_7+ih,b+ih,b\). Take \(h=1/20\) for \(b=0\) and
+both \(h=1/12,1/8\) for each of \(b=2/3,1/18\), as in
+\path{verification/family-heights/real/transport.py} of~\cite{heightpin}.
+These paths avoid the poles
+\(\pm1/\sqrt5,\pm1/\sqrt{27},\pm\sqrt5/27\).
+The two enclosures for each endpoint share the initial state
+and the chordal reference. We intersect them after transport.

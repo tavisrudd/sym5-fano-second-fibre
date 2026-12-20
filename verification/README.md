@@ -57,7 +57,7 @@ The finite height matrix, ordered as AA, AB, BB, is
 (46656 log(3), 144 log(11), 384 log(3) - (3040/9) log(29)).
 ```
 
-The corresponding real contributions are imported in `heights/diagonal.json` and
+The [public integration driver](height-inputs.md#source-and-replay-scope) reproduces the real entries in `heights/diagonal.json` and
 `heights/mixed.json`. Their two contour records agree entry by entry. The
 assembled determinant lies in
 [231288910.339036595154, 231288910.339036595155]. The period convention is

@@ -11,10 +11,10 @@
       "comparison"
     ],
     "objects": "The ordinary central second derivative and the quotient by the primitive period and the two full-trace heights on the three-halves fibre.",
-    "hypotheses": "H1 uses only the real Green enclosures in the frames of prop:finite. H2 uses the retained truncated sums and their tail bounds. Section on local parameters supplies H3 using the imported analytic theorems.",
+    "hypotheses": "Retained truncated smoothed sums with their coefficient tail, and the analytic properties and local data established in the paper. The finite and real height propositions give the determinant.",
     "conclusion": "Direct enclosures, relative error below 1.13e-6 and exact order two conditional on central vanishing.",
     "cautions": "The direct interval alone leaves the order open. See thm:order for the graph and reciprocity proof.",
-    "statement_sha256": "ebb88e6dd9bf197ae9f0c921195a46780f1de41dea8776505049a9e052309d3c"
+    "statement_sha256": "23a3b643088105b5e512aeb13c24bfc83d3808311b594ede8247ee24af5efd62"
   },
   "thm:order": {
     "coverage": "absent",
@@ -32,10 +32,10 @@
       "companion"
     ],
     "objects": "The fifth symmetric power of the curve at u = 3/2, in arithmetic normalization with centre three.",
-    "hypotheses": "Fixed-line counts and measured logarithms 65,53 for each marking at 257, truncated twist sum at 990000000, and direct finite derivative and scalar sums at 14600000000. H1 (real heights) additionally for the quotient.",
-    "conclusion": "Central order two and 19.92975911145 < L″(3) < 19.92975914633. With H1, relative error below 9e-10 against 405/29^3.",
+    "hypotheses": "Fixed-line counts and measured logarithms 65,53 for each marking at 257, truncated twist sum at 990000000, and direct finite derivative and scalar sums at 14600000000.",
+    "conclusion": "Central order two and 19.92975911145 < L″(3) < 19.92975914633. Relative error below 9e-10 against 405/29^3.",
     "cautions": "One Selmer direction at 89. The proof requires the changed-prime argument. Finite sums are computational inputs. No claim of an upper bound of two or exact rational equality.",
-    "statement_sha256": "d92b1e91af85138ddf901175d7827a6e33c4436f74a90ab82dcc4ca2f4265048"
+    "statement_sha256": "176aea82fcec6189aedd08e4f14e52d28d6b11632cf917dafe33a588c478c1b5"
   },
   "prop:finite": {
     "coverage": "absent",
@@ -53,5 +53,22 @@
     "conclusion": "AA = 46656 log 3, AB = 144 log 11, BB = 384 log 3 − (3040/9) log 29.",
     "cautions": "Frame-specific terms. The local replay uses the resulting coefficients. The separate pinned supplement checks finite certificates. No real height enclosure follows.",
     "statement_sha256": "40bc52d99e0c472860228c26ae279ad640d7954719eb10021e4b4d7803d30160"
+  },
+  "prop:real": {
+    "coverage": "absent",
+    "declarations": [],
+    "imports": [
+      "heightpin",
+      "heights",
+      "family"
+    ],
+    "evidence": [
+      "comparison"
+    ],
+    "objects": "Real contributions in the three frames of prop:finite, global matrix and absolute determinant.",
+    "hypotheses": "Imported identifications of the normalized Green potentials, signed monodromy and source. Complex ball arithmetic with the public solver at the stated pin.",
+    "conclusion": "Three real intervals of width 10⁻¹⁸, negative definite global matrix and R in [231288910.339036595154,231288910.339036595155].",
+    "cautions": "The two paths share initial data and implementation. Local replay checks the arithmetic from the endpoints. Full integration uses the pinned driver.",
+    "statement_sha256": "5bb853b7b2d1004cd4706ee42827a38641d4b4d1cbd3bd87735b447bae144528"
   }
 }

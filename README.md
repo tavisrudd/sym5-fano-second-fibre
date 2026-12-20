@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-second-fibre/sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
-**We prove that the symmetric fifth power $L$-function of $E:y^2=x^3-3024x-26136$ has a zero of order two at $s=3$.** The proof is computer-assisted. A Fano cycle gives a nonzero $89$-adic Selmer class, and reciprocity forces the central zero once a single quadratic twist is separated from zero. We use finite graph measurements and enclosures of truncated $L$-series sums. We compute the finite height matrix of two Fano cycles by specializing the family frames. With the stated real height enclosures, the leading coefficient divided by the primitive period and the absolute height determinant of these cycles agrees with $405/29^3$ to relative error below $9\times10^{-10}$. The exact quotient and the Selmer upper bound remain open.
+**We prove that the symmetric fifth power $L$-function of $E:y^2=x^3-3024x-26136$ has a zero of order two at $s=3$.** The proof is computer-assisted. A Fano cycle gives a nonzero $89$-adic Selmer class, and reciprocity forces the central zero once a single quadratic twist is separated from zero. We use finite graph measurements and enclosures of truncated $L$-series sums. We compute the finite height matrix of two Fano cycles by specializing the family frames and certify the real entries by integrating the two normal functions. The leading coefficient divided by the primitive period and the absolute height determinant of these cycles agrees with $405/29^3$ to relative error below $9\times10^{-10}$. The exact quotient and the Selmer upper bound remain open.
 
 **Journal plans.** For journal submission, I intend to consolidate the preprints on the height comparisons for two fibres of the Fano family. See also [the comparison for 176c2](https://github.com/tavisrudd/sym5-fano-heights).
 
@@ -29,7 +29,7 @@ q=\frac{L''(3)}{2\Omega R}&\in[0.016605828217084690,0.016605865579298671].
 \end{aligned}
 $$
 
-Using the exact central zero gives $19.92975911145<L''(3)<19.92975914633$. The resulting relative error bound of $9\times10^{-10}$ for the quotient uses the real height enclosures.
+Using the exact central zero gives $19.92975911145<L''(3)<19.92975914633$. The resulting relative error bound of $9\times10^{-10}$ uses the determinant of the height pairing, which we compute independently of the $L$-value. The two diagonal entries share a chordal normalization. The mixed entry is fixed at a fibre with complex multiplication. The [Green integrations and arithmetic checks](verification/height-inputs.md) give $231288910.339036595154\le R\le231288910.339036595155$.
 
 The finite matrix follows from the geometry of the two cycles. Even though the curve has good reduction at 11, the mixed frame contributes $144\log 11$. At 29, the norm of the reciprocal frame gives the contribution $-(3040/9)\log 29$. The [specialization proofs and finite certificates](https://github.com/tavisrudd/sym5-fano-heights/tree/6293ccaba3e651a5911dc1761e94d2445365e70b/verification/family-heights) give the local data used in the proof. The direct comparison above and the separate scalar refinement to $5.9\times10^{-9}$ can also be checked without using the vanishing argument.
 

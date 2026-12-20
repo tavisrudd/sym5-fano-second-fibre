@@ -18,8 +18,9 @@ The native finite sums are inputs. The checks do not recompute the prime
 traces, kernel mesh, rounding errors or finite sums. They take the local
 parameters and the analytic identities from the paper. They also take
 the original curve's central zero as a hypothesis for the derivative.
-Only the quotient needs the period and regulator interval and the height
-hypothesis in the paper. The replay establishes neither the central zero
+Only the quotient needs the period and regulator interval. The paper
+proves the height bounds separately by specialization and validated
+integration. The replay establishes neither the central zero
 nor an exact value for the quotient.
 
 ## The companion value
@@ -63,7 +64,7 @@ derivative by \(235(3.45\cdot10^{-11})+9.453\cdot10^{-10}\).
 The resulting interval is \((19.92975911145,19.92975914633)\).
 Dividing by the positive interval for \(2\Omega R\) in
 `../periods/comparison.json` gives a relative error below
-\(9\cdot10^{-10}\) against \(405/29^3\) under the additional height hypothesis.
+\(9\cdot10^{-10}\) against \(405/29^3\) using the proved height and period bounds.
 
 ## Native input provenance
 
