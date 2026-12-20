@@ -1,0 +1,70 @@
+\paragraph{The positive exceptional component at eleven.}
+Both elliptic curves have good reduction here. The mixed term comes
+from the order of the frame along an exceptional component of the
+parameter surface. We check that this order survives restriction to
+our section. We follow the specialization argument
+in~\cite[proof/exceptional.org, \S\S2--4]{heightpin}. The section data are in
+\path{finite/exceptional/native.txt} there.
+
+Indeed, on the chart
+\[
+ u^2=5-\frac{704}{z-5},\qquad e=-\frac{64}{z-5}=\frac{u^2-5}{11}
+\]
+our section has \(e=-1/4\) and reduces to
+\((u,e,z,w)=(7,8,8,10)\) modulo eleven. Thus \(2u\) is a unit,
+the chart is \'etale over \(z\), and the section meets the positive
+sheet \(u\equiv7\). Both \(z\) and \(w\) reduce into
+\(U=\mathbf P^1\setminus\{0,5,-27,\infty\}\), where the short
+discriminants are units. The scales \(96\) and \(1/58\) are units
+as well. Write \(b\) for the closed point of the section.
+
+By the construction in~\cite[Propositions 5.2 and 5.3]{heightpin},
+after finite \'etale covers near \(b\) the four marked Fano surfaces
+extend to smooth proper families with their based maps. For each
+marking pair and signed permutation, the addition map from the
+product of two such families is proper. Its image contains the
+closure of its generic image, and its fibre over \(b\) has dimension
+at most four, the dimension of the special product. This bound
+survives descent along the finite covers, inversion and the finite
+map \(a\) to the five short abscissae \(Z\). Thus no horizontal
+summand passes through the generic point of the special fivefold
+over \(b\), either before or after taking abscissae.
+
+At either generic point the local ring over the chart is regular
+of dimension two. For each direct frame \(F_A(t)\), \(t=z,w\),
+there is no characteristic-zero base divisor there by the finite
+geometric normalization. The only remaining possible divisor is
+\((11)\). Its order is zero by~\cite[Proposition 5.31]{heightpin},
+since both \(z\) and \(729/z\) are nonconstant on the sheet.
+The two functions therefore restrict to units at the respective
+good Gauss points. This gives
+\(\nu_{11}(F_A(z))=\nu_{11}(F_A(w))=0\), hence
+\(\nu_{11}(F_B)=\nu_{11}(F_A(w))/243=0\).
+
+For the mixed frame, let \(P\) be the primitive positive horizontal
+equation on the short abscissae, with multiplicities and with base
+factors removed. Put \(G=P(u,Z)/P(-u,Z)\). With the unit elliptic
+pairing and auxiliary traces divided by their degrees, the compact
+cup calculation and the abscissa norm give
+\[
+ \operatorname{ord}_{E_+}G=m=32N\cdot144=17\,694\,720,
+ \qquad \operatorname{Nm}_a F_0=G^2
+\]
+by~\cite[Proposition 5.12, Lemma 5.13 and Proposition 5.15]{heightpin},
+where \(E_+\) denotes the positive sheet. At the generic abscissa
+point over \(b\), the same exclusion of horizontal divisors and
+primitivity now give \(G=11^m h\) with \(h\) a unit. Its restriction
+remains a unit, so the Gauss order of the specialized \(G\) is \(m\).
+
+The norm identity restricts to the smooth characteristic-zero fibre
+because the mixed frame has zero base order there. The marked products
+are flat and proper pushforward commutes with specialization, giving
+the required mixed divisor. Pulling the norm back along \(a\) gives
+the product over the \(32\) coordinate inversions. Each preserves
+the good Gauss point, which carries the entire probability measure.
+Consequently
+\[
+ 32\,\nu_{11}(F_0)=2m,\qquad
+ \nu_{11}(F_0)=1\,105\,920,\qquad
+ \frac{\nu_{11}(F_0)}{2N}=144 .
+\]

@@ -1,0 +1,174 @@
+\paragraph{Support away from \(2,3,11,29\).}
+We first show that all three orders vanish at every other prime.
+We use the arguments in \cite[proof/finite.org, \S\S2--3, and proof/small-primes.org,
+\S\S1--3]{heightpin}. The exact checks in
+\path{finite/} of the same reference
+cover the pencil identities and specializations (\texttt{good-primes}),
+the parameter values (\texttt{routing}) and the diagonal arithmetic
+(\texttt{diagonal}).
+
+Choose \(s^2=z\). For a marking \(\sigma=\pm s,\pm27/s\), use coordinates
+\((a+x,a-x,b+y,b-y,-a-b+h,-a-b-h)\) on the sum-zero space.
+After division by six the homogeneous pencil of \cite[\S2]{family}
+has equation
+\[
+ D_\sigma+L_xx^2+L_yy^2+L_hh^2+4xyh=0,
+ \qquad
+ D_\sigma=2a^3+(3-\sigma)a^2b-(3+\sigma)ab^2-2b^3,
+\]
+where \(L_x=(\sigma-1)a-2b\), \(L_y=2a+(\sigma+1)b\) and
+\(L_h=-(\sigma+1)a+(1-\sigma)b\). This chart includes
+\(\sigma=1\). Write \(L_i=\alpha_i a+\beta_i b\). Expansion gives
+\[
+ \begin{aligned}
+ 4D_\sigma+L_xL_yL_h&=(5-\sigma^2)D_{-\sigma},\\
+ \operatorname{disc}(D_\sigma)&=(\sigma^2+27)^2,&
+ D_\sigma(-\beta_i,\alpha_i)&=-4\sigma(\sigma^2-5).
+ \end{aligned}
+\]
+The pairs \((\sigma^2-5,\sigma^2+27)\) are
+\((256,288)\) and \((-64/29,864/29)\). Thus for \(p\ge5\),
+\(p\ne29\), both binary cubics have unit discriminant and
+each displayed evaluation is a unit.
+
+Indeed, a singular point with \(x=y=h=0\) would give a multiple
+root of \(D_\sigma\). If one of \(x,y,h\) vanishes, its partial
+derivative forces a second to vanish. A lone nonzero coordinate
+would then give \(L_i=D_\sigma=0\), with \((a,b)\ne(0,0)\)
+by the nonzero gradient of \(L_i\). This contradicts the evaluation
+above. If \(xyh\ne0\), the three partial derivatives give
+\(4x^2=L_yL_h\) and its cyclic variants. Then \((a,b)\ne(0,0)\)
+and the last two derivatives force both partials of
+\(4D_\sigma+L_xL_yL_h\) to vanish, again impossible.
+
+Now take \(p\notin\{2,3,11,29\}\). At \(u=3/2\) the quantities
+\(u^2-5,5u^2-729,u^2-27\) are
+\(-11/4,-9\cdot11\cdot29/4,-99/4\), all units. The marking
+covers are étale, the short discriminants are units and the
+coordinate scales \(1/58,96\) are units. Work near the centre of
+the section on the regular parameter surface. After adjoining
+the markings, the four smooth cubics give smooth proper relative
+Fano surfaces. Indeed, the normal bundle of a line is the kernel
+of \(\mathcal O(1)^3\to\mathcal O(3)\). Its summands have degree
+at most one and sum to degree zero, so its first cohomology vanishes.
+
+The based maps extend to the good elliptic schemes by the argument
+of \cite[proof of Proposition~5.16]{heightpin}. Over the regular
+total source the closure of the point divisor for each coordinate
+is Cartier on the elliptic scheme. Its line bundle has fibre degree
+one, hence one section and vanishing first cohomology on each
+geometric fibre. Relative evaluation cuts out a finite flat divisor
+of degree one, giving the extension. Thus every horizontal divisor
+summand is covered by the proper addition map from a pair of
+surface families. Its closed image in the special fivefold has
+dimension at most four. The generic point misses all these images.
+This argument uses integral signed sums before division by \(2N\),
+also at five.
+
+At that generic point the remaining divisor primes in the regular
+local ring come from the base. The frames have zero base orders
+in characteristic zero on this open. The generic arithmetic prime
+for \(F_0\) is fixed by \(u\mapsto-u\), since the target fibre is
+geometrically integral. The involution inverts \(F_0\), so its order
+there is zero by \cite[Proposition~5.15]{heightpin}. For \(F_A(t)\)
+the generic arithmetic order is zero at \(p\ge7\) and at five is
+\(v_5(F_A(-27))=0\) by \cite[Propositions~5.31 and~5.24]{heightpin}.
+Both \(z\) and \(w=729/z\) are nonconstant modulo \(p\), since the
+fractional linear map from \(u^2\) to \(z\) has determinant \(704\).
+Their pullbacks retain order zero. The three functions
+\(F_A(z),F_A(w),F_0\) are therefore units at the respective
+generic points and restrict to units there on the named section.
+The one-way norm divides the second order by \(243\) for \(F_B\).
+
+\paragraph{The diagonals at two and three.}
+For the mixed calculation we need uniform control on the circles
+\(v_2(u)=-1\) and \(v_3(u)=1\). On either circle let \(z,w\)
+vary by the same formulas as at the named section. With \(v=v_p\),
+the triples \((v(t),v(t+27),v(t+243))\) for \(t=z,w\) are
+\[
+\begin{array}{c|cc}
+ p&z&w\\ \hline
+ 2&(0,5,3)&(0,5,3)\\
+ 3&(2,2,2)&(4,3,4).
+\end{array}
+\]
+Indeed \(z+27=32(u^2-27)/(u^2-5)\),
+\(z+243=(248u^2-1944)/(u^2-5)\) and
+\(z+3=8(u^2-93)/(u^2-5)\). Substitution in \(w=729/z\)
+gives the other column. The orders hold over arbitrary residue
+extensions. Neither circle meets the excluded parameters
+\(0,\infty\) or \(u^2=5,729/5,27\). The pencil test above applies
+in characteristic zero. Since \(j(E_t)=(t+243)^3(t+27)/t^3\),
+both targets acquire good reduction after finite extension.
+
+At two both arguments lie in the disk \(v_2(t+27)\ge4\), so both
+direct orders vanish by \cite[Proposition~5.40]{heightpin}.
+At three, \(0<v_3(t)<6\) gives a lift to the fine chart
+\(xy=3,\ t=x^6U\) with \(U\) a unit. In the chordal normalization
+\cite[Lemma~5.35 and Propositions~5.37 and~5.24]{heightpin} give
+\[
+ \nu_3(F_A(t))=\frac{2C}{6}v_3(t),\qquad
+ C=v_3(F_A(-27))=537477120.
+\]
+Thus the direct orders at \(z,w\) are \(358318080,716636160\).
+On good models the fifth power of the isogeny is finite flat of
+degree \(243\). The special fibre is integral with ramification
+index one over its image, so the residue degree at its generic
+point is \(243\), including the inseparable part. Hence the norm
+multiplies the order by \(243\), also at three. Clearing the tensor
+power and dividing it out gives \(\nu_3(F_B)=2949120\).
+Division by \(2N\) gives the coefficients \(46656,384\).
+
+\paragraph{The mixed term on the two circles.}
+We show that a single rational function of \(u\) has neither zeros
+nor poles on each circle. Its order will then be constant there,
+and deck reflection will force the constant to vanish.
+
+On the good models the individual based stars for both markings
+specialize into fixed finite lists over \(\overline{\mathbf F}_p\)
+by \cite[Lemmas~5.35 and~5.38, Propositions~5.36 and~5.39]{heightpin}.
+Apply these results separately at \(z,w\). The reciprocal
+origin-preserving isomorphism and its inverse extend on the good
+models. After identifying the special curves with the fixed
+supersingular curve, the remaining choices differ by its finite
+group of origin-preserving automorphisms. Thus all mixed sums of
+the two lists, including signs and permutations, have support in
+a fixed finite union of dimension at most four. Properness of the
+parameterizing products puts the reduction of every point of a
+horizontal summand in that union. Its image under the five good
+abscissae still has dimension at most four.
+
+Let \(K\) be the completion of \(\Q_p(\xi_1,\ldots,\xi_5)\)
+for the coefficient Gauss valuation. The residues of the \(\xi_i\)
+are algebraically independent over the algebraic constant field.
+For the short abscissae \(Z_i\) of \(E_z\), take six choices as follows.
+At two put \(Z_i=U\xi_i\) for the six roots of
+\(U^6=\Delta_{\rm short}(E_z)\) by \cite[Lemma~5.38]{heightpin}.
+At three take the six ordered pairs of distinct roots \(e_1,e_2\)
+of the short cubic and put \(Z_i=e_1+(e_2-e_1)\xi_i\).
+For the remaining root \(e_3\), the Legendre parameter
+\(\lambda=(e_3-e_1)/(e_2-e_1)\) and \(1-\lambda\) are units
+since \(j\) is integral. Thus these too are good abscissae after
+scaling the ordinate. In both cases the good coordinates are
+\(\xi_i\).
+
+By \cite[Proposition~5.15]{heightpin} the abscissa norm of \(F_0\)
+is \(G(u,Z)^2\), where \(G=P(u,Z)/P(-u,Z)\) for the primitive
+equation \(P\). Multiplying this norm over the six choices gives
+\(J_p(u)\in K(u)\) by symmetry. For every parameter on the circle
+in \(\overline K\), all lifts avoid the horizontal summands by
+the dimension bound on the constant lists. This holds even when
+the parameter depends on the \(\xi_i\). The frame has zero vertical
+order at every such characteristic-zero parameter. The choices
+remain distinct there, so the evaluations have neither zeros nor
+poles as functions of \(u\).
+
+For every finite root or pole \(\alpha\) of \(J_p\) we now have
+\(v(u-\alpha)=\min(v(u),v(\alpha))\) on the circle.
+Thus \(v(J_p(u))\) is constant. The choices depend only on \(u^2\)
+and \(J_p(-u)J_p(u)=1\), so the constant is zero. At \(u=3/2\)
+each of the \(32\) lifts per choice reduces to the generic point
+of the good fivefold, since its abscissae have independent residues
+and the abscissa map is finite. Each evaluation therefore measures
+the good Gauss order. We obtain \(0=v(J_p(u))=6\cdot32\,\nu_p(F_0)\)
+at both primes.

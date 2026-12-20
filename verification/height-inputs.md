@@ -24,6 +24,8 @@ isomorphism dividing coordinates by $c^2,c^3$. These are proper
 pushforward sums with multiplicity, not averages of the two markings.
 Their signed projections are the named full-trace classes $A,B$, with
 the half-trace identification for odd differences specified in [F].
+The mean of the two projected odd differences equals the projected
+surface sum, since simultaneous inversion acts by minus one.
 
 For $N=2^5 5!=3840$, write
 $\mathcal S=\sum_g\det(g)g_*$,
@@ -47,7 +49,8 @@ the real place.
 
 ## Finite-place coefficients
 
-The entries in this table already include division by $2N=7680$.
+The finite height proposition in the paper proves the following entries.
+They already include division by $2N=7680$.
 
 | Place | $AA/\log p$ | $AB/\log p$ | $BB/\log p$ |
 |---|---:|---:|---:|
@@ -151,7 +154,9 @@ The same commit contains `verification/green/` and the nine Green inputs
 pinned by the supplement's `dependencies.json`; the driver uses only those
 public files.
 
-From a checkout of that commit, the full numerical replays are:
+In that checkout, run `bash verification/family-heights/replay.sh --check`
+for the finite certificates and the retained endpoint arithmetic. The full
+numerical replays are:
 
 ```sh
 uv run --no-project --with-requirements verification/green/requirements.txt bash verification/family-heights/replay.sh --transport diagonal

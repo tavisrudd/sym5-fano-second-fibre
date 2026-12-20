@@ -66,7 +66,7 @@ def check():
     result = transport.transport()
     assert result["target"] == (191, 211) and result["order"] == ell
     assert json.dumps(result, sort_keys=True, indent=2) + "\n" == (HERE / "transport.json").read_text()
-    print("Graph at 257 verified from the stored rows. Half trace (191, 211) has order 89.")
+    print("Graph at 257 verified from the stored rows. Direct trace (191, 211) has order 89.")
 
 
 if __name__ == "__main__":

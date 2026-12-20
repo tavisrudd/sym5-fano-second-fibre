@@ -1,0 +1,112 @@
+\paragraph{The two Tate cusps at \(29\).}
+Here \(z\) has a simple zero and \(w\) a simple pole.
+We compute the direct frame at both cusps and transfer the second
+mean by the isogeny norm. The signed walls determine the variation
+of each valuation on the Tate skeleton. To fix the additive constant
+we also need the order at the identity vertex.
+
+We use the specialization in
+\cite[proof/multiplicative.org, \S\S2--6]{heightpin},
+with the residue
+certificates in \path{finite/multiplicative} there.
+Over a sufficiently large finite unramified extension \(R\) of \(\Z_{29}\)
+work on \(\operatorname{Spec}R[[s]]\) with
+\[
+ z=s^2,\qquad 1/w=(s/27)^2,\qquad
+ u^2=(5s^2-729)/(s^2-5).
+\]
+The geometric comparison uses the \(s\)-adic trait in characteristic
+zero. The arithmetic section has \(s^2=9\cdot29\). Both specialize
+on this chart.
+Choose \(d^2=5\), \(d\equiv18\bmod29\), and lift \(u(0)=27/d\)
+by Hensel's lemma. This selects \(u=3/2\) at \(s^2=9\cdot29\).
+On this trait \(v_{29}(s)=1/2\). At the pole divide the short
+coordinates by \(w^2,w^3\). The reciprocal transport then has
+scale \(w/c=243/u\), a unit despite \(c=1/58\) on the section.
+The split nodal targets at \(z,w\) have thicknesses \(6,2\)
+respectively in units of \(s\).
+
+The two marked pencil parameters \(6/(\pm s-1)\) and
+\(6(\pm s)/(27\mp s)\) meet \(-6\) and \(0\) transversely.
+At \(-6\) the certificate gives a minor of size \(204\) and
+determinant \(27\bmod29\) among the quartic multiples of the five
+partial derivatives in the \(210\)-dimensional space of sextics.
+This exhausts the six known nodes, since seven distinct geometric
+points impose seven independent conditions on sextics by products
+of separating linear forms. At zero the six coordinates have equal
+squares and sum zero, giving ten projective sign patterns.
+The residue checks give nonsingular projective Hessians, unit
+smoothings, no three nodes collinear and a base line missing the nodes.
+Thus the simultaneous line charts of
+\cite[proof/multiplicative.org, \S3]{heightpin} are smooth, have
+one equation \(UV=s\) and a smooth coordinate, or have
+\(UV=HK=s\) at the \(15\) or \(45\) secants.
+
+The based maps extend over the Dedekind base \(s\ne0\) by good
+reduction and the N\'eron mapping property. With boundary \(s=0\)
+their extensions to
+the logarithmic Jacobian give the same weighted squares on the
+geometric and arithmetic traits
+\cite[proof/multiplicative.org, \S\S4--5]{heightpin}.
+Indeed, at a secant a tropical coordinate of period \(n[s]\)
+has the form \(k[s]+i[U]+j[H]\) modulo \(n[s]\).
+The split branches identify these generators under specialization,
+and the chart units have valuation zero on both traits. The
+fixed-radius degree of a rank-four product is the gcd of the maximal
+minors of its four columns, with each period translate counted.
+In particular the direct squares of
+\cite[Props.~5.25--5.26]{heightpin} fill subtori through zero.
+Per marking there are \(15\) of weight \(36\) at \(z\) and \(45\)
+of weight \(4\) at \(w\). Each weighted square is invariant under
+inversion. In the direct diagonal
+the terms for \(g\) and \(-g\) cancel because their determinant signs
+are opposite. In the mixed product inversion of the target exchanges
+the weighted images for \(g\) and \(-g\), since the first square is
+full. Symmetrization therefore cancels the mixed walls too. The
+three profiles for \(F_A(z),F_A(w),F_0\) are affine on the universal
+cover by the slope formula and constant by periodicity.
+
+\paragraph{Absolute orders at \(29\).}
+No horizontal component of these divisors passes through the generic
+point of the identity torus over \((29,s)\)
+\cite[proof/multiplicative.org, \S6]{heightpin}.
+Indeed, the bounded tropical coordinates on each chart admit only
+finitely many period shifts giving radius zero. Subdividing along
+these equalities puts the limits in the ordinary identity component.
+Each resulting chart has closed fibre of dimension at most four
+(the monoid rank is unchanged and \(s=0\) cuts one dimension).
+Properness of the source and uniqueness of the logarithmic extension
+account for all limits. Their images cannot dominate the
+five-dimensional torus.
+
+The local ring there is regular of dimension two. Smooth parameter
+orders vanish by the frame normalizations, so each frame is
+\(29^a s^b\) times a unit, of order \(a+b/2\) on our section.
+For both direct frames \(a=0\) by
+\cite[Prop.~5.31]{heightpin}, since \(s^2,729/s^2\) remain
+transcendental modulo \(29\) at the generic point of \((29)\)
+and the change of chart there is a unit. The geometric orders
+in \(z\) and \(1/w\) are \(0\) and \(-2N\cdot82080\)
+by \cite[Prop.~5.33]{heightpin}. Each contributes twice its value
+to \(b\).
+
+For the mixed frame use the five-abscissa norm
+\(\bigl(P(u,Z)/P(-u,Z)\bigr)^2\)
+of \cite[Lemma~5.13 and Prop.~5.15]{heightpin}.
+At \((29)\) the parameter remains nonconstant since \(704\) is a
+unit. Integral primitivity and independence of the five abscissae
+give order zero. At \((s)\) the abscissae remain independent on
+the identity torus. Vanishing identically at either \(u=\pm27/d\)
+would give the forbidden base factor \(5u^2-729\) in \(P\).
+The coordinate inversions preserve both generic valuations, so the
+norm has orders \(32a,32b\). Hence \(a=b=0\).
+
+Finally the norm of \(F_B\) is \(F_A(w)\). Pulling it back gives
+the product over \(243\) kernel translations. The isogeny pushes
+probability Haar measure to probability Haar measure, so
+\[
+ \nu_{29}(F_A(z))=\nu_{29}(F_0)=0,\qquad
+ \frac{\nu_{29}(F_B)}{2N}
+ =\frac{\nu_{29}(F_A(w))}{243\cdot2N}
+ =-\frac{82080}{243}=-\frac{3040}{9}.
+\]

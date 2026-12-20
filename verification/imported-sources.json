@@ -70,5 +70,17 @@
         "matched": "At 89 the elliptic model is smooth and proper. The relative degree-five projector kills geometric degree six."
       }
     ]
+  },
+  "heightpin": {
+    "citation": "heightpin",
+    "pinpoint": "v0.15.0, commit 6293ccaba3e651a5911dc1761e94d2445365e70b, §5 and verification/family-heights/proof/{finite,small-primes,exceptional,multiplicative}.org",
+    "used": "Marked support, exceptional order, nodal comparisons, absolute cusp profiles and finite certificates. In that checkout run bash verification/family-heights/replay.sh --check.",
+    "conventions": [
+      {
+        "aspect": "signed projector and mean",
+        "requirement": "Use projected surface sums, v_p(p)=1 and probability Haar measure.",
+        "matched": "The two odd differences are averaged once. The divisor contributes a factor two, the projector 3840, and the one-way norm divides the reciprocal mean by 243."
+      }
+    ]
   }
 }

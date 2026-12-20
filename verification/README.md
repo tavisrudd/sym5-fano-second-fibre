@@ -14,7 +14,7 @@ Any mismatch or missing artifact fails the replay.
 
 ## Central order
 
-The [graph test](graph/README.md) checks the retained fixed-line data and transport. The [companion test](companion/README.md) checks the twist certificate, the two tails and the sharper derivative and quotient implications. The graph point contradicts simultaneous nonvanishing by the transfer proof. The twist interval locates the zero on the original factor. The implication from a central zero to the sharpened interval is checked separately from the proof that the zero occurs. These two steps use no height data. The final quotient uses the additional height inputs.
+The [graph test](graph/README.md) checks the retained fixed-line data and transport. The [companion test](companion/README.md) checks the twist certificate, the two tails and the sharper derivative and quotient implications. The graph point contradicts simultaneous nonvanishing by the transfer proof. The twist interval locates the zero on the original factor. The implication from a central zero to the sharpened interval is checked separately from the proof that the zero occurs. These two steps use no height data. The final quotient uses the real height enclosures and the finite matrix proved in the paper.
 
 ## What Is Recomputed
 
@@ -57,7 +57,7 @@ The finite height matrix, ordered as AA, AB, BB, is
 (46656 log(3), 144 log(11), 384 log(3) - (3040/9) log(29)).
 ```
 
-Its real entries are imported in `heights/diagonal.json` and
+The corresponding real contributions are imported in `heights/diagonal.json` and
 `heights/mixed.json`. Their two contour records agree entry by entry. The
 assembled determinant lies in
 [231288910.339036595154, 231288910.339036595155]. The period convention is

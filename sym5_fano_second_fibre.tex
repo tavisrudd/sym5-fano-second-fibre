@@ -26,11 +26,11 @@ The proof is computer-assisted. A Fano cycle gives a nonzero
 \(89\)-adic Selmer class, and reciprocity forces the central zero
 once a single quadratic twist is separated from zero. We use
 finite graph measurements and enclosures of truncated \(L\)-series sums.
-With the real height enclosures and the computed finite height
-coefficients, the leading coefficient divided by the primitive
-period and the absolute height determinant of two Fano cycles
+We compute the finite height matrix of two Fano cycles by
+specializing the family frames. With the stated real height
+enclosures, the leading coefficient divided by the primitive
+period and the absolute height determinant of these cycles
 agrees with \(405/29^3\) to relative error below \(9\times10^{-10}\).
-The finite height coefficients remain unproved.
 The exact quotient and the Selmer upper bound remain open.
 \end{abstract}
 
@@ -74,13 +74,12 @@ truncated sums \(D_M,L_M\) of Appendix~\ref{app:budget} at
  \operatorname{ord}_{s=3}L(s)=2,\qquad
  19.92975911145<L''(3)<19.92975914633 .
 \]
-With the height inputs \(\mathrm{(H1)}\) below,
+With the real height enclosures \(\mathrm{(H1)}\) below,
 \(\lvert q/q_*-1\rvert<9\times10^{-10}\).
 \end{theorem}
 
 \paragraph{Why one cycle suffices.}
-The graph computation detects the direct trace in the rational
-finite group at \(89\). The transfer argument of
+The graph computation detects the direct trace in the rational Bloch--Kato Selmer group at \(89\). The transfer argument of
 Section~\ref{sec:transfer} gives
 \[
  L(3)L_{-8}(3)\ne0
@@ -107,10 +106,8 @@ numerator measures the leading term.
 \coverage{absent}\imports{heights,family,NewtonThorne}\evidence{comparison}
 Assume the following inputs.
 \begin{enumerate}
-\item[(H1)] The finite height coefficients~\eqref{eq:finite}, which are
-  computed on this fibre and recorded in the public supplement
-  of~\cite{heights} at a pinned commit, but proved in no manuscript; and
-  the real height enclosures of Table~\ref{tab:heights}.
+\item[(H1)] The real height enclosures of Table~\ref{tab:heights}
+  in the frames of Proposition~\ref{prop:finite}.
 \item[(H2)] The enclosures of the truncated smoothed sums through
   \(M=14600000000\) and of their coefficient tail, listed in
   Appendix~\ref{app:budget}.
@@ -139,12 +136,11 @@ that is not publicly available. The portable checks recompute
 the rational steps from retained outputs. They do not repeat the Green integrations, finite-place
 geometry, full series summations or trace proofs.
 Appendix~\ref{app:budget} gives the error budget.
-The finite coefficients~\eqref{eq:finite}
-on this fibre, in particular \(-\tfrac{3040}{9}\log29\) and
-\(144\log11\), are neither proved here nor recomputed by the supplement.
-The agreement of \(q\) with \(q_*\) is therefore also the only check on
-them: the comparison tests these coefficients jointly with the
-conjectural formula.
+Proposition~\ref{prop:finite} determines the finite height
+contributions independently of the proposed quotient. The mixed
+term at eleven comes from an exceptional component of the parameter
+surface. The reciprocal term at \(29\) comes from the pole of the
+direct parameter under the involution exchanging the two cusps.
 
 \begin{table}[ht]
 \centering\small
@@ -154,7 +150,7 @@ Input & Status & Where\tabularnewline
 \midrule
 Cycles \(A,B\); residual independence at seven & Proved; imported & \cite[Prop.~8.1, Lemma~3.3]{family}\tabularnewline
 Height frames and finite-place method & Proved; imported & \cite[Props.~2.1, 4.15]{heights}\tabularnewline
-Finite coefficients~\eqref{eq:finite} & Computed on this fibre; recorded in the pinned supplement of~\cite{heights}; proved in no manuscript & Sec.~\ref{sec:height}, App.~\ref{app:budget}\tabularnewline
+Finite coefficients~\eqref{eq:finite} & Proved by specialization with finite certificates from~\cite{heightpin} & Prop.~\ref{prop:finite}\tabularnewline
 Real entries of Table~\ref{tab:heights} & Validated ball integration; retained endpoints & App.~\ref{app:budget}\tabularnewline
 \(\Omega\), \(R\), interval division, bounded search & Proved here in exact rational arithmetic & Secs.~\ref{sec:height}, \ref{sec:criterion}\tabularnewline
 Graph at \(257\) & Counts and logarithms, computed & Sec.~\ref{sec:graph}\tabularnewline
@@ -251,26 +247,91 @@ before projection to the symmetric-fifth summand, without division by two.
 For \(A\) the direct surfaces are pushed through the normalized
 three-isogeny, and for \(B\) the reciprocal root surfaces are transported
 to the same elliptic target. We use proper pushforwards with multiplicity
-and the product polarization. Proposition~8.1 of~\cite{family} gives independent
+and the product polarization. Let \(V_A,V_B\) denote the transported
+surface sums. On \(E^5\) let \(W\) be the group of signed permutations and put
+\(\mathcal S=\sum_{g\in W}\det(g)g_*\), \(\Pi=\mathcal S/3840\).
+Then \(A=\Pi V_A\) and \(B=\Pi V_B\).
+For either pair of transported surfaces \(Y_+,Y_-\), put
+\(Z_\pm=\Pi(Y_\pm-[-1]_*Y_\pm)\). Since simultaneous inversion has
+determinant \(-1\),
+\begin{equation}\label{eq:odd-sum}
+ \tfrac12(Z_++Z_-)=\Pi(Y_++Y_-).
+\end{equation}
+Thus the half-traces of the odd differences in~\cite{family}
+are precisely our cycles. Proposition~8.1 there gives independent
 seven-adic Abel--Jacobi classes: the graph functionals at the primes
 \(167\) and \(223\) take the values \((4,3)\) and \((0,5)\) modulo
-seven on the half-traces \(A/2,B/2\), with determinant \(20\equiv6\pmod7\). This imported result gives a rank
-lower bound. The quotient in~\eqref{eq:quotient} uses the two named cycles.
+seven on \(A,B\), with determinant \(20\equiv6\pmod7\). This imported result gives a rank
+lower bound. For the proof of central order one can now
+pass directly to Section~\ref{sec:graph}. The height determinant
+enters only when we divide by \(2\Omega R\).
 
-\paragraph{Computer-assisted height inputs.}
-Use the chordal-normalized direct frame, the primitive mixed frame
-and the norm-normalized reciprocal frame of~\cite[Propositions 2.1 and 4.15, and the one-way norm in \S4]{heights}, with
-absolute heights divided by field degree. In these frames the three
-finite contributions on this fibre, in order \(AA,AB,BB\), are
+\subsection{The finite height matrix}
+
+The finite and real contributions depend separately on the rational
+function used to represent a divisor. We fix that function, called
+the frame, before separating the places. For \(i,j\in\{A,B\}\) let
+\(T_{ij}=m_*(V_i\times\mathcal S V_j)\), where \(m\) is addition
+on \(E^5\). The frame has divisor \(T_{ij}+[-1]^*T_{ij}\).
+For a rational tensor power we clear denominators and divide the
+valuation by the same power. Write \(F_A(t)\) for the direct frame
+with zero finite geometric base orders and residue one at the
+chordal point \(t=5\). Use the primitive mixed frame \(F_0\) of
+deck norm one and the reciprocal frame \(F_B\) with norm \(F_A(w)\)
+under the fifth power of the one-way three-isogeny. Here
+\(z=(5u^2-729)/(u^2-5)\), \(w=729/z\), and the reciprocal
+change of coordinates divides by \(c^2,c^3\), with \(c=3u/z\).
+
+\begin{proposition}[Finite heights, computer-assisted]\label{prop:finite}
+\coverage{absent}\imports{heights,heightpin,family}\evidence{comparison}
+For the projected sums on the fibre \(u=3/2\), in the frames
+\(F_A(z),F_0,F_B\) and with absolute heights divided by field
+degree, the finite contributions in order \(AA,AB,BB\) are
 \begin{equation}\label{eq:finite}
  46656\log 3,\qquad 144\log 11,\qquad
  384\log 3-\frac{3040}{9}\log 29 .
 \end{equation}
-The good prime \(11\) occurs in the mixed frame. A change of rational
-frame shifts the finite and real contributions by opposite amounts.
-For the diagonals the real calculation transports the normal function
-from the same chordal anchor to the direct parameter and its Fricke
-image \(18\), dividing the reciprocal value by \(3^5\). The mixed
+\end{proposition}
+
+\begin{proof}
+Put \(N=|W|=3840\) in this proof. With \(v_p(p)=1\) even on
+coefficient extensions, let \(\nu_p(F)\) be the mean of \(v_p(F)\)
+for probability Haar measure on the analytic skeleton. By
+\cite[Propositions 2.1 and 4.15 and the one-way norm in \S4]{heights}
+the local term is \(\nu_p(F)\log p/(2N)\). The signed projector
+accounts for \(N\) and the symmetrized divisor for \(2\).
+Pulling the norm back gives a product over the \(3^5\) kernel
+translations in characteristic zero. Translation invariance and
+pushforward of probability Haar measure give
+\[
+ 243\,\nu_p(F_B)=\nu_p(F_A(w)).
+\]
+This compares means even at three. It does not identify the
+values at individual points of the skeleton.
+
+We use the specialization arguments and finite certificates
+in the supplement to~\cite{heightpin}. All paths in this proof
+are relative to \path{verification/family-heights} in that version.
+The direct and reciprocal parameters are \(261\) and \(81/29\).
+We first exclude the places outside \(3,11,29\) and compute at
+three. At eleven the curve has good reduction but the mixed
+frame has a vertical divisor. At \(29\) we must also determine the
+absolute order of a frame with constant valuation on the skeleton.
+
+\input{sections/finite-support}
+\input{sections/finite-11}
+\input{sections/finite-29}
+Summing the local terms gives~\eqref{eq:finite}.
+\end{proof}
+
+\subsection{The real contributions and the period}
+
+A change of rational frame shifts the finite and real contributions
+by opposite amounts. For the diagonals we transport the normal
+function from the same chordal anchor to \(u=3/2\) and to its
+Fricke image \(27/u=18\). In the direct coordinate these endpoints
+are \(z(3/2)=261\) and \(z(18)=81/29=w\). The reciprocal value
+is the second result divided by \(3^5\). The mixed
 constant is fixed at the complex-multiplication anchor of~\cite{heights}.
 Table~\ref{tab:heights} gives the real enclosures to eighteen decimal
 places and the global pairings to twelve.
@@ -401,9 +462,10 @@ separate enclosure of \(L(3)\) therefore sharpens the comparison. Write
 
 \begin{corollary}[Scalar-assisted comparison]\label{cor:refined}
 Assume, in addition to the hypotheses of Theorem~\ref{thm:comparison},
-the enclosure \(\lvert L(3)\rvert<4.26\times10^{-10}\) given by the
-scalar evaluation at cutoff \(2\times10^{10}\) in
-Appendix~\ref{app:budget}. Then
+the full interval for \(L(3)\) in \path{verification/analytic/central-value.cert}
+from the scalar evaluation at cutoff \(2\times10^{10}\).
+Its endpoints rounded outwards give
+\([-4.251302318,4.251292561]\times10^{-10}\). Then
 \[
  L''(3)\in[19.929759011560355,19.929759246224224],\qquad
  |q/q_*-1|<5.9\times10^{-9}.
@@ -420,14 +482,19 @@ The gamma recurrence gives
 \((\log g)'(3)=\tfrac12\log N-3\log(2\pi)-3\gamma_E+5/2\) and
 \((\log g)''(3)=\pi^2/2-9/4\), where \(\gamma_E\) is Euler's constant.
 Rational bounds for \(\log N\), \(\log2\pi\), \(\pi\) and
-\(\gamma_E\) give \(234.55<C<234.62\), so \(0<C<235\). The scalar enclosure and the enclosure of \(L_M\)
-give \(\lvert L(3)-L_M\rvert<4.597\times10^{-10}\). The divisor bound
+\(\gamma_E\) give \(234.55<C<234.62\), so \(0<C<235\). Write \([a,b]\) and \([c,d]\) for the unrounded intervals for
+\(L(3)\) and \(L_M\) in \path{central-value.cert} and
+\path{direct.cert}, respectively. Subtraction gives
+\[
+ \lvert L(3)-L_M\rvert\le\delta=\max\{|a-d|,|b-c|\}
+ \le 4.5960245488\times10^{-10}.
+\] The divisor bound
 of the preceding proof at \(\sigma=16\), with
 \(\gamma(19)/\gamma(3)=16!17!18!/(2^{49}\pi^{48})\), gives
-\(|4R_2/\gamma(3)|<9.453\times10^{-10}\). Interval subtraction is
-valid for the correlated finite sums, since it uses only the
-enclosures of \(L(3)\) and \(L_M\). Adding these bounds to the
-enclosure of \(D_M\) gives the interval, and division by~\eqref{eq:factor}
+\(|4R_2/\gamma(3)|<9.453\times10^{-10}\). No independence of the sums is needed. The calculation in
+\path{verification/analytic/refine.py} expands both ends of the
+interval for \(D_M\) by \(235\delta\) plus the rational tail bound,
+rounding outwards only at the end. Division by~\eqref{eq:factor}
 gives the relative error.
 \end{proof}
 
@@ -439,7 +506,7 @@ series, not an independent determination of its inputs. Its enclosure
 contains zero, so it does not decide central vanishing.
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
-By Section~\ref{sec:graph} the rational finite group is nonzero.
+By Section~\ref{sec:graph} the rational Selmer group is nonzero.
 Proposition~\ref{prop:transfer} therefore gives \(L(3)L_{-8}(3)=0\).
 Section~\ref{sec:companion} gives \(L_{-8}(3)>0.38\).
 Thus \(L(3)=0\), and \(L'(3)=0\) by evenness of \(gL\).
@@ -635,10 +702,7 @@ the Galois module \(T_7/7T_7\) has no global invariants, so
 two there would be \(y\in S_7\) and \((a,b)\not\equiv(0,0)\pmod7\) with
 \(7y=a\operatorname{AJ}_7(A)+b\operatorname{AJ}_7(B)\). Reducing modulo
 seven gives a nontrivial relation between the two reductions, a
-contradiction. Hence \(I_7=1\). The rows in~\cite{family} are computed
-for the half-traces, the classes \(A/2\) and \(B/2\) with
-\(\Z_{(7)}\) coefficients. For \(A,B\) the rows are doubled and the
-determinant becomes \(80\equiv3\pmod7\), still nonzero.
+contradiction. Hence \(I_7=1\).
 \end{proof}
 
 \begin{corollary}\label{cor:shape}
@@ -766,8 +830,9 @@ from its kernel-cell and rounding errors. Likewise \(C\) times the tail
 \(9.553\times10^{-8}\) of the central-value sum accounts for
 \(2.2411\times10^{-5}\) of the coefficient tail. The scalar evaluation at
 cutoff \(2\times10^{10}\), with its own tail and rounding, gives
-\(\lvert L(3)\rvert\le4.2514\times10^{-10}\); adding the half-width of
-\(L_M\) gives \(\lvert L(3)-L_M\rvert\le4.5961\times10^{-10}\). The
+\(\lvert L(3)\rvert\le4.2514\times10^{-10}\). Subtracting the full
+interval for \(L_M\) as in Corollary~\ref{cor:refined} gives
+\(\lvert L(3)-L_M\rvert\le4.5961\times10^{-10}\). The
 refinement uses the bound \(0<C<235\).
 The coarse interval of Section~\ref{sec:criterion} comes from the same
 direct method at cutoff \(10^{10}\), where
@@ -798,8 +863,10 @@ calibration) are recomputed by the supplement. The Green integrals can be
 regenerated: the transport driver and its inputs are public in the
 repository of~\cite{heights} at a pinned commit named in the supplement,
 and run with python-flint 0.9.0. The finite coefficients~\eqref{eq:finite}
-are derived in the same pinned supplement; this paper's supplement
-retains them but does not recompute them. The \(L\)-series sums cannot be
+follow from Proposition~\ref{prop:finite}. The command
+\texttt{bash} \path{verification/family-heights/replay.sh} \texttt{--check}
+in~\cite{heightpin} checks the finite certificates. Our portable
+replay uses the resulting coefficients directly. The \(L\)-series sums cannot be
 regenerated from public material: the evaluator is the author's native
 symmetric-power \(L\)-series program, built against FLINT 3.6.0 and not
 publicly released. Its certificates and execution records are public, and

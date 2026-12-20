@@ -1,8 +1,7 @@
 \section{One nonzero class at 89}\label{sec:graph}
 
 We use \(T=\Sym^5 T_{89}E(-2)\) and \(V=T[1/89]\).
-It is enough to detect half of the direct trace \(A\), since two
-is a unit at \(89\). We use the construction of~\cite[Theorems
+We detect the direct trace \(A\) by the construction of~\cite[Theorems
 3.2 and 6.4]{Rudd}. We give the checks that allow the graph
 calculation to change both its reduction prime and its coefficients.
 
@@ -21,12 +20,14 @@ gives the full image \(\mathrm{GL}_2(\mathbf F_{89})\).
 
 \paragraph{The finite condition.}
 The markings at \(z=261\) and the elliptic quotient are those
-of~\cite[Proposition~8.1]{family}. The signed projector and the
-average over the markings have denominators dividing \(2\cdot5!\).
+of~\cite[Proposition~8.1]{family}. The five odd projectors each have
+denominator two, the signed permutation average has denominator
+\(5!\), and the mean of the two odd differences divides by two.
+All these denominators are units at \(89\).
 The elliptic projectors leave only geometric degree five.
 The permutation sign cancels the Koszul sign, so the degree-five
 summand with twist three is \(T\). The Hochschild--Serre edge
-gives \(x=\mathrm{AJ}(A/2)\in H^1(\Q,T)\).
+gives \(x=\mathrm{AJ}(A)\in H^1(\Q,T)\).
 At \(89\) take the cycle closure on the fifth power of the smooth
 proper elliptic model and reapply the relative projector rationally.
 It kills geometric degree six. The good reduction regulator theorem
@@ -93,7 +94,8 @@ In \path{verification/graph}, the geometry check tests the charts
 and tensor identity, and the full calculation enumerates the lines
 and recovers the logarithms. The computation doubles edges and triples their sum to kill the
 prime-to-\(89\) component, then divides the logarithm by six.
-Thus each marking and their mean give \(-8(65+53)=35\bmod89\).
+Each odd difference gives \(-8(65+53)=35\bmod89\).
+Their mean is again \(35\) and measures \(A\) by~\eqref{eq:odd-sum}.
 The isogeny with kernel abscissa \(3(z-5)(z+27)\) contributes
 its degree in each contracted pair by duality and commutation
 with Frobenius. On the last factor multiply the image under
@@ -196,7 +198,9 @@ data surject onto the irreducible tensor of local factors by the
 nonzero pairing. All six inertial lines survive, and the
 \(D/(t-1)\) power of the tame generator gives a scalar of order
 \(t-1\). Include all factors above \(t\) and \(89\) in the line
-multiplication. This fixes the period before any choice of depth.
+multiplication. This fixes the nonzero period before any
+choice of depth. Denote its valuation in the coefficient ring
+by \(a'\), with a uniformizer of valuation one.
 Write \(\rho\) for the weight-zero six-dimensional representation
 from the odd lift in~\cite[\S6.7]{Rudd}. It is the realization of
 \(\Xi\) tensored with the algebraic character attached to
@@ -271,6 +275,9 @@ omit both signs of one and include just one pair \(p^{\pm1}\).
 Only the odd singleton contributes to the tensor match.
 
 \paragraph{The uniform bound.}
+We need a bound \(h_0\) independent of the depth \(n\) and the
+auxiliary place \(w\), so that the loss in the pairing stays bounded
+as the depth increases.
 These are the incidence and boundary tests
 of~\cite[Theorem~6.9 and Proposition~6.10]{Rudd}.
 In the split polynomial the extra \(88\) compact pairs use the

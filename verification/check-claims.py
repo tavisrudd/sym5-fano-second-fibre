@@ -32,9 +32,11 @@ def main():
     readme = (ROOT / "README.md").read_text()
     claims = load("claim-map.json")
     entries = re.findall(r"\\begin{theorem}(.*?)\\end{theorem}", tex, re.S)
+    entries += [body for body in re.findall(r"\\begin{proposition}(.*?)\\end{proposition}", tex, re.S)
+                if r"\label{prop:finite}" in body]
     statements = {}
     for statement in entries:
-        label, = re.findall(r"\\label{([^}]+)}", statement)
+        label, = re.findall(r"\\label{((?:thm|prop):[^}]+)}", statement)
         require(label not in statements, "repeated label")
         statements[label] = statement
         claim = claims[label]
@@ -45,7 +47,7 @@ def main():
             identifiers, = re.findall(r"\\" + key + r"{([^}]+)}", statement)
             expected = [claim[key]] if key == "coverage" else claim[key]
             require(identifiers.split(",") == expected, key)
-    require(set(claims) == set(statements) == {"thm:comparison", "thm:order"}, "claim-map labels")
+    require(set(claims) == set(statements) == {"thm:comparison", "thm:order", "prop:finite"}, "claim-map labels")
     theorem = statements["thm:comparison"]
     order = statements["thm:order"]
     extra = load("companion/bounds.json")["given_central_zero"]
@@ -80,10 +82,14 @@ def main():
     abstract = tex.split(r"\begin{abstract}", 1)[1].split(r"\end{abstract}", 1)[0]
     for surface in (flat(abstract), flat(readme)):
         for words in ("We prove that the symmetric fifth power", "zero of order two", "405/29",
-                      r"9\times10^{-10}", "computer-assisted", "truncated", "height coefficients remain unproved",
+                      r"9\times10^{-10}", "computer-assisted", "truncated", "compute the finite height matrix", "stated real height",
                       "Selmer upper bound remain open"):
             require(words in surface, "abstract/README agreement: " + words)
     tex = tex.replace(r"\input{sections/order}", (ROOT / "sections/order.tex").read_text())
+    for part in ("finite-support", "finite-11", "finite-29"):
+        marker = r"\input{sections/" + part + "}"
+        require(tex.count(marker) == 1, "finite proof input: " + part)
+        tex = tex.replace(marker, (ROOT / "sections" / (part + ".tex")).read_text())
     criterion = flat(tex.split(r"\section{The arithmetic criterion and the bounded search}", 1)[1]
                      .split(r"\section*{AI assistance disclosure}", 1)[0])
     for words in ("[19.929759128892,19.929759128893]", "[19.933777886906,19.933777886907]",
@@ -101,7 +107,7 @@ def main():
     disclosure = tex.split(r"\section*{AI assistance disclosure}", 1)[1].split(r"\bibliographystyle", 1)[0]
     readme_disclosure = readme.split("## AI assistance", 1)[1].split("## Citation", 1)[0]
     require(flat(disclosure) == flat(readme_disclosure), "AI disclosures differ")
-    print("Order and comparison statements, evidence, imports, endpoint bounds and disclosures verified.")
+    print("Order, finite heights and comparison statements, evidence, imports, endpoint bounds and disclosures verified.")
 
 
 if __name__ == "__main__":

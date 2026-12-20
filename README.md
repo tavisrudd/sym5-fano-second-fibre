@@ -6,14 +6,14 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-second-fibre/sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
-**We prove that the symmetric fifth power $L$-function of $E:y^2=x^3-3024x-26136$ has a zero of order two at $s=3$.** The proof is computer-assisted. A Fano cycle gives a nonzero $89$-adic Selmer class, and reciprocity forces the central zero once a single quadratic twist is separated from zero. We use finite graph measurements and enclosures of truncated $L$-series sums. With the real height enclosures and the computed finite height coefficients, the leading coefficient divided by the primitive period and the absolute height determinant of two Fano cycles agrees with $405/29^3$ to relative error below $9\times10^{-10}$. The finite height coefficients remain unproved. The exact quotient and the Selmer upper bound remain open.
+**We prove that the symmetric fifth power $L$-function of $E:y^2=x^3-3024x-26136$ has a zero of order two at $s=3$.** The proof is computer-assisted. A Fano cycle gives a nonzero $89$-adic Selmer class, and reciprocity forces the central zero once a single quadratic twist is separated from zero. We use finite graph measurements and enclosures of truncated $L$-series sums. We compute the finite height matrix of two Fano cycles by specializing the family frames. With the stated real height enclosures, the leading coefficient divided by the primitive period and the absolute height determinant of these cycles agrees with $405/29^3$ to relative error below $9\times10^{-10}$. The exact quotient and the Selmer upper bound remain open.
 
 **Journal plans.** For journal submission, I intend to consolidate the preprints on the height comparisons for two fibres of the Fano family. See also [the comparison for 176c2](https://github.com/tavisrudd/sym5-fano-heights).
 
 ## Why the central value vanishes
 
-1. Reduction at 257 detects the direct half-trace as a point of order 89. The full trace doubles the point.
-2. A nonzero product of the original central value and its twist by $-2$ would force the rational finite group at 89 to vanish. This uses the proof of [quadratic transfer](https://github.com/tavisrudd/sym5-fano-selmer/tree/v0.10.0) with a new coefficient prime and [continuation of nonvanishing](https://github.com/tavisrudd/odd-symmetric-nonvanishing/tree/v0.3.0). The curve has bad reduction at 29.
+1. At 257 the graph sends the direct cycle to the point $(191,211)$ of order 89. Averaging the two odd differences gives the projected sum of the two surfaces.
+2. A nonzero product of the original central value and its twist by $-2$ would force the rational Bloch–Kato Selmer group at 89 to vanish. This uses the proof of [quadratic transfer](https://github.com/tavisrudd/sym5-fano-selmer/tree/v0.10.0) with a new coefficient prime and [continuation of nonvanishing](https://github.com/tavisrudd/odd-symmetric-nonvanishing/tree/v0.3.0). The curve has bad reduction at 29.
 3. The twist of discriminant $-8$ has central value above 0.38. Thus the original value vanishes. The even functional equation and the positive second derivative give order two.
 
 The argument detects one direction at 89. The two independent classes at seven come from the family construction.
@@ -29,7 +29,9 @@ q=\frac{L''(3)}{2\Omega R}&\in[0.016605828217084690,0.016605865579298671].
 \end{aligned}
 $$
 
-Using the exact central zero gives $19.92975911145<L''(3)<19.92975914633$. The resulting relative error bound of $9\times10^{-10}$ for the quotient uses the height inputs. The direct comparison above and the separate scalar refinement to $5.9\times10^{-9}$ can also be checked without using the vanishing argument.
+Using the exact central zero gives $19.92975911145<L''(3)<19.92975914633$. The resulting relative error bound of $9\times10^{-10}$ for the quotient uses the real height enclosures.
+
+The finite matrix follows from the geometry of the two cycles. Even though the curve has good reduction at 11, the mixed frame contributes $144\log 11$. At 29, the norm of the reciprocal frame gives the contribution $-(3040/9)\log 29$. The [specialization proofs and finite certificates](https://github.com/tavisrudd/sym5-fano-heights/tree/6293ccaba3e651a5911dc1761e94d2445365e70b/verification/family-heights) give the local data used in the proof. The direct comparison above and the separate scalar refinement to $5.9\times10^{-9}$ can also be checked without using the vanishing argument.
 
 The square-class search runs over reduced fractions with numerator and denominator at most $10^6$, in the coarser enclosure from the smoothed sums with cutoff $10^{10}$, whose shape the conditional leading-term formula allows. It finds 31 fractions, of which only $405/29^3$ lies in the direct interval. The split multiplicative factor at 29 is $3240/29^3$, eight times the candidate. Without the shape condition about $1.1\times10^4$ fractions of the same height lie in the direct interval, against about $0.09$ expected of the allowed shape; the interval midpoints agree with $405/29^3$ to about $8\times10^{-15}$, an uncertified figure. At 176c2 the corresponding factor is $1620/11^3$; there, proved index divisibilities cancel the common odd part $405$, which survives in the candidate on this fibre.
 

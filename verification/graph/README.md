@@ -64,7 +64,8 @@ is −1, so the cup factor 4 and inverse difference factor 2 give
 transport.json uses the mean of the two signed logs. Vélu at kernel
 abscissa 3(z−5)(z+27), multiplication by 9 and division of coordinates
 by 96² and 96³ send the generator to (235,73). Its multiple by 35
-is (191,211) on y² = x³ − 3024x − 26136. This point gives the half
-trace. Double it for the full trace. The scripts verify finite-field
+is (191,211) on y² = x³ − 3024x − 26136. This point measures the direct
+cycle. The inverse difference has already supplied the factor two,
+so averaging the signed logs gives the projected sum of the surfaces. The scripts verify finite-field
 calculations only. The passage to a global class uses the paper's
 geometric and cohomological arguments.
